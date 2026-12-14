@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fileManagerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FF0A0C0F"
+    android:paddingStart="56dp"
+    android:paddingEnd="56dp"
+    android:paddingTop="32dp"
+    android:paddingBottom="28dp"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="14dp"
+            android:src="@drawable/ic_folder"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/file_manager_title"
+                android:textColor="#FFFFFFFF"
+                android:textSize="28sp"
+                android:fontFamily="@string/font_light"
+                android:letterSpacing="-0.02" />
+
+            <TextView
+                android:id="@+id/currentPath"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:singleLine="true"
+                android:ellipsize="start"
+                android:textColor="#8CFFFFFF"
+                android:textSize="13sp"
+                android:fontFamily="@string/font_body" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnUp"
+            style="@style/TopButton"
+            android:text="@string/file_manager_up" />
+
+        <TextView
+            android:id="@+id/btnNewFolder"
+            style="@style/TopButton"
+            android:text="@string/file_manager_new_folder" />
+
+        <TextView
+            android:id="@+id/btnPaste"
+            style="@style/TopButton"
+            android:visibility="gone"
+            android:text="@string/file_manager_paste" />
+
+        <TextView
+            android:id="@+id/btnCancelClipboard"
+            style="@style/TopButton"
+            android:visibility="gone"
+            android:text="@string/file_manager_cancel_clipboard" />
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:id="@+id/storageRootsBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:id="@+id/storagePermissionBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/glass_panel"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/file_manager_storage_hint"
+            android:textColor="#D9FFFFFF"
+            android:textSize="14sp"
+            android:fontFamily="@string/font_body" />
+
+        <TextView
+            android:id="@+id/btnGrantStorage"
+            style="@style/TopButton"
+            android:text="@string/file_manager_grant_storage" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/glass_panel"
+        android:padding="8dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/fileList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:scrollbars="vertical"
+            android:descendantFocusability="afterDescendants" />
+
+        <TextView
+            android:id="@+id/emptyFolder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:visibility="gone"
+            android:text="@string/file_manager_empty"
+            android:textColor="#80FFFFFF"
+            android:textSize="16sp"
+            android:fontFamily="@string/font_body" />
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/file_manager_hint"
+        android:textColor="#80FFFFFF"
+        android:textSize="12sp"
+        android:fontFamily="@string/font_body" />
+</LinearLayout>

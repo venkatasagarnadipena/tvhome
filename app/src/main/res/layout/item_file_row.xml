@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fileRow"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:background="@drawable/input_row_bg"
+    android:focusable="true"
+    android:clickable="true">
+
+    <ImageView
+        android:id="@+id/fileIcon"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginEnd="14dp"
+        android:duplicateParentState="true"
+        android:tint="@drawable/pill_text"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/fileName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:duplicateParentState="true"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="@drawable/pill_text"
+        android:textSize="16sp"
+        android:fontFamily="@string/font_medium" />
+
+    <TextView
+        android:id="@+id/fileMeta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:duplicateParentState="true"
+        android:singleLine="true"
+        android:textColor="@drawable/pill_text_mid"
+        android:textSize="13sp"
+        android:fontFamily="@string/font_body" />
+</LinearLayout>
